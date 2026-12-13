@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuiTranslate | 随译</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ color:#172033;
+ background:#f5f8fc;
+ line-height:1.7
+}
+header{
+ background:white;
+ border-bottom:1px solid #e4eaf2;
+ padding:20px 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:16px
+}
+.brand{
+ font-size:26px;
+ font-weight:750;
+ color:#1769ed
+}
+nav{
+ display:flex;
+ flex-wrap:wrap;
+ gap:20px
+}
+nav a{
+ color:#344054;
+ text-decoration:none;
+ font-size:14px
+}
+select{
+ padding:8px 12px;
+ border:1px solid #d5dfeb;
+ border-radius:8px;
+ background:white;
+ font-size:14px
+}
+.hero{
+ padding:100px 7%;
+ text-align:center;
+ background:linear-gradient(135deg,#edf5ff,#fff)
+}
+.hero h1{
+ font-size:clamp(38px,7vw,76px);
+ color:#1769ed;
+ margin:0
+}
+.hero h2{
+ font-size:clamp(22px,4vw,36px);
+ margin:12px 0
+}
+.hero p{
+ max-width:700px;
+ margin:20px auto;
+ color:#53627a;
+ font-size:18px
+}
+.btn{
+ display:inline-block;
+ background:#1769ed;
+ color:white;
+ padding:12px 28px;
+ border-radius:10px;
+ text-decoration:none;
+ margin-top:16px
+}
+section{
+ max-width:1120px;
+ margin:auto;
+ padding:55px 24px
+}
+section h2{
+ text-align:center;
+ font-size:30px
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ gap:22px
+}
+.card{
+ background:white;
+ padding:28px;
+ border:1px solid #e4eaf2;
+ border-radius:18px
+}
+.card h3{color:#1769ed}
+.card p{color:#53627a}
+.center{text-align:center}
+footer{
+ background:#142238;
+ color:#dbe5f5;
+ padding:35px 20px;
+ text-align:center
+}
+footer a{color:#dbe5f5}
+</style>
+</head>
+<body>
+
+<header>
+<div class="brand">SuiTranslate · 随译</div>
+<nav>
+<a href="#home" data-k="home">Home</a>
+<a href="#features" data-k="features">Features</a>
+<a href="#ai" data-k="ai">AI Engines</a>
+<a href="#download" data-k="download">Download</a>
+<a href="#privacy" data-k="privacy">Privacy</a>
+<a href="#contact" data-k="contact">Contact</a>
+</nav>
+<select id="language" aria-label="Language">
+<option value="en">English</option>
+<option value="zh">简体中文</option>
+<option value="es">Español</option>
+</select>
+</header>
+
+<div class="hero" id="home">
+<h1>SuiTranslate</h1>
+<h2 data-k="slogan">A world without language barriers</h2>
+<p data-k="intro"></p>
+<a class="btn" href="#features" data-k="explore">Explore SuiTranslate</a>
+</div>
+
+<section id="features">
+<h2 data-k="features"></h2>
+<div class="grid">
+<div class="card">
+<h3 data-k="web"></h3>
+<p data-k="webText"></p>
+</div>
+<div class="card">
+<h3 data-k="app"></h3>
+<p data-k="appText"></p>
+</div>
+<div class="card">
+<h3 data-k="ask"></h3>
+<p data-k="askText"></p>
+</div>
+</div>
+</section>
+
+<section id="ai">
+<h2 data-k="ai"></h2>
+<div class="grid">
+<div class="card">
+<h3 data-k="local"></h3>
+<p data-k="localText"></p>
+</div>
+<div class="card">
+<h3 data-k="cloud"></h3>
+<p data-k="cloudText"></p>
+</div>
+</div>
+</section>
+
+<section id="download" class="center">
+<h2 data-k="download"></h2>
+<p data-k="downloadText"></p>
+</section>
+
+<section id="privacy" class="center">
+<h2 data-k="privacy"></h2>
+<p data-k="privacyText"></p>
+</section>
+
+<section id="contact" class="center">
+<h2 data-k="contact"></h2>
+<p data-k="contactText"></p>
+</section>
+
+<footer>
+<p>SuiTranslate · 随译</p>
+<p data-k="development"></p>
+<p>© 2026 SuiTranslate. All rights reserved.</p>
+</footer>
+
+<script>
+const words={
+en:{
+home:"Home",
+features:"Product Features",
+ai:"AI Engines",
+download:"Download",
+privacy:"Privacy",
+contact:"Contact",
+slogan:"A world without language barriers",
+intro:"SuiTranslate is an AI-powered multilingual translation product under development, designed to make information accessible across languages.",
+explore:"Explore SuiTranslate",
+web:"Web Translation",
+webText:"Read translated web content while preserving the original browsing experience wherever possible.",
+app:"App Translation",
+appText:"Translate supported Android app interfaces. Availability depends on system permissions and app compatibility.",
+ask:"Ask AI",
+askText:"An AI assistant for understanding information and asking questions. Integration is under development.",
+local:"On-device Translation",
+localText:"Local translation engines designed to reduce dependence on network connectivity. AI models are currently being evaluated.",
+cloud:"Cloud AI",
+cloudText:"Optional connections to supported AI services are being developed, subject to provider authorization.",
+downloadText:"The Android application is currently under development. Public downloads are not yet available.",
+privacyText:"Privacy is a core design objective. This website does not require an account or include analytics scripts. A complete application privacy policy will be published before public release.",
+contactText:"Official support channels will be announced before public release.",
+development:"Product under development"
+},
+zh:{
+home:"首页",
+features:"产品功能",
+ai:"AI 翻译引擎",
+download:"软件下载",
+privacy:"隐私保护",
+contact:"联系我们",
+slogan:"让世界不再有语言障碍",
+intro:"随译是一款正在开发的人工智能多语言翻译产品，致力于让不同语言的信息更加易于获取和理解。",
+explore:"探索随译",
+web:"网页翻译",
+webText:"在尽可能保留原有浏览体验的同时，实现网页内容翻译。",
+app:"应用翻译",
+appText:"为受支持的安卓应用提供界面翻译，具体能力取决于系统权限和应用兼容性。",
+ask:"问 AI",
+askText:"帮助用户理解信息、提出问题的人工智能助手，接入功能正在开发中。",
+local:"本地翻译引擎",
+localText:"减少对网络连接的依赖，支持本地翻译。目前正在评估本地 AI 翻译模型。",
+cloud:"云端 AI",
+cloudText:"正在开发可选的云端 AI 服务连接功能，具体支持范围取决于服务商授权。",
+downloadText:"安卓版本正在开发中，暂未开放公众下载。",
+privacyText:"隐私保护是随译的核心设计目标。当前官网无需注册账号，未嵌入访问统计脚本。完整的应用隐私政策将在公开发布前公布。",
+contactText:"官方联系方式及用户支持渠道将在产品公开发布前公布。",
+development:"产品正在开发中"
+},
+es:{
+home:"Inicio",
+features:"Funciones",
+ai:"Motores de IA",
+download:"Descargas",
+privacy:"Privacidad",
+contact:"Contacto",
+slogan:"Un mundo sin barreras lingüísticas",
+intro:"SuiTranslate es un producto de traducción multilingüe con inteligencia artificial en desarrollo, diseñado para facilitar el acceso a la información en diferentes idiomas.",
+explore:"Descubre SuiTranslate",
+web:"Traducción web",
+webText:"Traduce contenido web conservando, en la medida de lo posible, la experiencia original de navegación.",
+app:"Traducción de aplicaciones",
+appText:"Traduce interfaces de aplicaciones Android compatibles, según los permisos del sistema y la compatibilidad.",
+ask:"Consulta a la IA",
+askText:"Un asistente para comprender información y hacer preguntas. Integración en desarrollo.",
+local:"Traducción local",
+localText:"Motores de traducción local para reducir la dependencia de Internet. Los modelos de IA están en evaluación.",
+cloud:"IA en la nube",
+cloudText:"Conexiones opcionales a servicios de IA en desarrollo, sujetas a la autorización de los proveedores.",
+downloadText:"La aplicación Android está en desarrollo. Las descargas públicas aún no están disponibles.",
+privacyText:"La privacidad es un objetivo fundamental. Este sitio no requiere una cuenta ni incorpora scripts de análisis. La política de privacidad completa de la aplicación se publicará antes de su lanzamiento.",
+contactText:"Los canales oficiales de contacto y asistencia se anunciarán antes del lanzamiento.",
+development:"Producto en desarrollo"
+}
+};
+
+function setLanguage(lang){
+ if(!words[lang])lang="en";
+ document.documentElement.lang=lang==="zh"?"zh-CN":lang;
+ document.querySelectorAll("[data-k]").forEach(el=>{
+ el.textContent=words[lang][el.dataset.k];
+ });
+ document.getElementById("language").value=lang;
+}
+
+document.getElementById("language").addEventListener("change",e=>{
+ setLanguage(e.target.value);
+});
+
+const preferred=(navigator.language||"en").toLowerCase();
+setLanguage(preferred.startsWith("zh")?"zh":preferred.startsWith("es")?"es":"en");
+</script>
+</body>
+</html>
